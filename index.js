@@ -154,14 +154,12 @@ cron.schedule("0 * * * *", async () => {
 
   }
 
-  // 念のため
-  if (currentIndex >= quizzes.length) {
 
-    currentIndex = 0;
 
-  }
-
-  const quiz = quizzes[currentIndex];
+  const quiz =
+  quizzes[
+    Math.floor(Math.random() * quizzes.length)
+  ];
 
   try {
 
@@ -169,8 +167,7 @@ cron.schedule("0 * * * *", async () => {
 
     console.log(`送信成功: ${quiz}`);
 
-    currentIndex =
-      (currentIndex + 1) % quizzes.length;
+
 
     // state保存
     fs.writeFileSync(
